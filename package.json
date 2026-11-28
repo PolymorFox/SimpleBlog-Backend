@@ -1,0 +1,18 @@
+{
+  "name": "simpleblog-backend",
+  "version": "1.0.0",
+  "description": "A backend built for a simple blog site, for managing user accounts and posts creation and delete, to provide all functionally not present in the frontend.",
+  "homepage": "https://github.com/PolymorFox/SimpleBlog-Backend#readme",
+  "bugs": {
+    "url": "https://github.com/PolymorFox/SimpleBlog-Backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PolymorFox/SimpleBlog-Backend.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
