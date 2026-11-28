@@ -21,7 +21,13 @@ git clone https://github.com/PolymorFox/SimpleBlog-Backend.git
 npm install
 ```
 
-3. Start the server listens on port 3000 by default
+3. Compile all typescript files
+
+```bash
+npm run build
+```
+
+4. Start the server listens on port 3000 by default
 
 ```
 npm run server
