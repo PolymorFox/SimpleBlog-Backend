@@ -34,7 +34,7 @@ export function checkUser(email: string, password: string) {
 
     // This is bad but I forgot how to do this properly
     const row: any = db
-      .prepare("SELECT FROM users WHERE email = ? AND password_hash = ?")
+      .prepare("SELECT * FROM users WHERE email = ? AND password_hash = ?")
       .get(email, password_hash);
 
     if (!row) return false;
@@ -55,10 +55,12 @@ export function addUser(username: string, email: string, password: string) {
   }
 
   try {
-    const password_hash = Number(password); // This is a placeholder for an actual hashing process
+    const password_hash = createHash("sha256").update(password).digest("hex"); // This is a placeholder for an actual hashing process
 
     const stmt = db
-      .prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)")
+      .prepare(
+        "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
+      )
       .run(username, email, password_hash);
 
     if (!stmt) return false;
