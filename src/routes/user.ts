@@ -1,6 +1,7 @@
 // Routes meant for crud operations on user data e.g creating account, deleting accounts, and login and logout
 import { Router } from "express";
 import { Request, Response } from "express";
+import { checkUser, addUser } from "../database.js";
 
 const userRoutes = Router();
 
@@ -14,7 +15,7 @@ userRoutes.post("/login", (req: Request, res: Response) => {
   const { email, password } = req.body;
 
   try {
-    if (email === "mrbeast@gmail.com" && password === "pass123") {
+    if (checkUser(email, password)) {
       return res.status(200).json({ message: "Login successful" });
     } else {
       return res.status(401).json({
@@ -34,7 +35,7 @@ userRoutes.post("/logout", (req: Request, res: Response) => {
   }
   const { email, password } = req.body;
   try {
-    if (email === "mrbeast@gmail.com" && password === "pass123") {
+    if (checkUser(email, password)) {
       return res.status(200).json({ message: "Logout successful" });
     } else {
       return res.status(401).json({
