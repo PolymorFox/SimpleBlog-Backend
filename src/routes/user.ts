@@ -15,12 +15,10 @@ userRoutes.post("/login", (req: Request, res: Response) => {
 
   try {
     if (email === "mrbeast@gmail.com" && password === "pass123") {
-      return res
-        .status(200)
-        .json({ message: "Access granted, you are mr beast" });
+      return res.status(200).json({ message: "Login successful" });
     } else {
       return res.status(401).json({
-        message: "Access denied, my friend get out, you are not mr beast",
+        message: "Access denied",
       });
     }
   } catch (error: any) {
@@ -37,13 +35,11 @@ userRoutes.post("/logout", (req: Request, res: Response) => {
   const { email, password } = req.body;
   try {
     if (email === "mrbeast@gmail.com" && password === "pass123") {
-      return res
-        .status(200)
-        .json({ message: "Bye bye our lord and saviour mr beast" });
+      return res.status(200).json({ message: "Logout successful" });
     } else {
       return res.status(401).json({
         message:
-          "My friend, who are you, you are not mr beast, and you have not right to log out",
+          "You do not have the credentials necessary to log out from this endpoint",
       });
     }
   } catch (error: any) {
