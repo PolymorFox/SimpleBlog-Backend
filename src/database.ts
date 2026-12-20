@@ -2,7 +2,6 @@
 
 import Database from "better-sqlite3";
 import { exit } from "node:process";
-import { createHash } from "node:crypto";
 import bcrypt from "bcrypt";
 
 /* 
@@ -27,7 +26,7 @@ try {
   exit(1);
 }
 
-export function checkUser(email: string, password: string) {
+export function checkUser(email: string, password: string): boolean {
   // This function verifies that a user row exists within the users table of the database
   if (!email || !password) return false;
   try {
@@ -37,7 +36,8 @@ export function checkUser(email: string, password: string) {
       .get(email);
     if (!stmt) return false;
 
-    if (!bcrypt.compareSync(password, stmt.password_hash)) return false;
+    if (bcrypt.compareSync(password, stmt.password_hash)) return true;
+    else return false;
   } catch (error: any) {
     console.error(
       `Error when checking user ${email} with password ${password}, ${error}`,

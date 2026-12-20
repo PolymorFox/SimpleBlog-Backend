@@ -2,6 +2,7 @@
 import { Router } from "express";
 import { Request, Response } from "express";
 import { checkUser, addUser } from "../database.js";
+import { error } from "node:console";
 
 const userRoutes = Router();
 
@@ -24,6 +25,38 @@ userRoutes.post("/login", (req: Request, res: Response) => {
     }
   } catch (error: any) {
     return res.status(500).json({ error: error });
+  }
+});
+
+userRoutes.post("/signup", (req: Request, res: Response) => {
+  // This only checks if a body was sent not if the contents of that body
+  if (!req.body)
+    return res.status(400).json({
+      error: "Username, Password and Email must be sent to this endpoint",
+    });
+
+  const { username, email, password } = req.body;
+
+  if (!username || !email || !password)
+    return res.status(400).json({
+      error: "Ensure all required user field are full and empty",
+    });
+
+  try {
+    const result = addUser(username, email, password);
+    if (!result) {
+      return res.status(500).json({
+        error: "Failed to create user",
+      });
+    } else {
+      return res.status(201).json({
+        message: "User created successfully",
+      });
+    }
+  } catch (error: any) {
+    return res.status(500).json({
+      error: error,
+    });
   }
 });
 
