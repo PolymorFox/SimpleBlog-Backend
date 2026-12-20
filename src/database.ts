@@ -3,6 +3,7 @@
 import Database from "better-sqlite3";
 import { exit } from "node:process";
 import { createHash } from "node:crypto";
+import bcrypt from "bcrypt";
 
 /* 
 Note: This will create the .db file in the same directory as database.ts when running directly,
@@ -14,6 +15,7 @@ const db = new Database("app.db");
 try {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         username TEXT UNIQUE,
         email TEXT UNIQUE,
         password_hash TEXT UNIQUE
@@ -29,16 +31,13 @@ export function checkUser(email: string, password: string) {
   // This function verifies that a user row exists within the users table of the database
   if (!email || !password) return false;
   try {
-    // Compute a sha256 hash of the password before checking
-    const password_hash = createHash("sha256").update(password).digest("hex");
+    // We just need the row to compare the password_hash with the password using bcrypt
+    const stmt: any = db
+      .prepare("SELECT * FROM users WHERE email = ?")
+      .get(email);
+    if (!stmt) return false;
 
-    // This is bad but I forgot how to do this properly
-    const row: any = db
-      .prepare("SELECT * FROM users WHERE email = ? AND password_hash = ?")
-      .get(email, password_hash);
-
-    if (!row) return false;
-    else return true;
+    if (!bcrypt.compareSync(password, stmt.password_hash)) return false;
   } catch (error: any) {
     console.error(
       `Error when checking user ${email} with password ${password}, ${error}`,
@@ -55,7 +54,7 @@ export function addUser(username: string, email: string, password: string) {
   }
 
   try {
-    const password_hash = createHash("sha256").update(password).digest("hex"); // This is a placeholder for an actual hashing process
+    const password_hash = bcrypt.hashSync(password, 10);
 
     const stmt = db
       .prepare(
