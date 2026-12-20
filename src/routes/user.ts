@@ -27,25 +27,4 @@ userRoutes.post("/login", (req: Request, res: Response) => {
   }
 });
 
-userRoutes.post("/logout", (req: Request, res: Response) => {
-  if (!req.body) {
-    return res.status(400).json({
-      error: "Username and Password must be provided for this endpoint",
-    });
-  }
-  const { email, password } = req.body;
-  try {
-    if (checkUser(email, password)) {
-      return res.status(200).json({ message: "Logout successful" });
-    } else {
-      return res.status(401).json({
-        message:
-          "You do not have the credentials necessary to log out from this endpoint",
-      });
-    }
-  } catch (error: any) {
-    return res.status(500).json({ error: error });
-  }
-});
-
 export { userRoutes };
